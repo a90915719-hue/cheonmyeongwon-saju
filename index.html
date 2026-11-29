@@ -5720,6 +5720,28 @@ function shareCmwToKakao() {
 })();
 </script>
 <!-- /CMW_1SEC_INSTALL_ENGINE_V6 -->
+<script>
+/* 성우급 MP3 안내 — 재생 버튼 */
+(function () {
+  var box = document.getElementById('gyVoiceBox');
+  var btn = document.getElementById('gyVoiceBtn');
+  var audio = document.getElementById('gyVoiceAudio');
+  var icon = document.getElementById('gyVoiceIcon');
+  if (!box || !btn || !audio) return;
+  var PLAY = '<path d="M8 5.5v13l10-6.5-10-6.5z" fill="currentColor" stroke="none"/>';
+  var PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/>';
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().then(function () { box.classList.add('playing'); if (icon) icon.innerHTML = PAUSE; }).catch(function () {});
+    } else {
+      audio.pause(); box.classList.remove('playing'); if (icon) icon.innerHTML = PLAY;
+    }
+  });
+  audio.addEventListener('ended', function () { box.classList.remove('playing'); if (icon) icon.innerHTML = PLAY; });
+  audio.addEventListener('error', function () { box.style.display = 'none'; });
+})();
+
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -5969,6 +5991,14 @@ footer{border-top:1px solid var(--line)!important;background:#0e0d08!important;c
   border-radius:2px!important;border-color:rgba(200,168,118,.3)!important;background:#0e0d08!important;box-shadow:none!important
 }
 .cmw-cosmic-ring-inner,.cmw-cosmic-top-tag{box-shadow:none!important}
+
+.cmw-mob-pill-saju,.cmw-mob-pill-btn{
+  background:transparent!important;border:1px solid rgba(200,168,118,.4)!important;color:var(--gold-light)!important;
+  border-radius:2px!important;font-size:11px!important;font-weight:600!important;padding:7px 11px!important
+}
+.cmw-mob-pill-saju{background:var(--gold-main)!important;color:#121109!important;border-color:var(--gold-main)!important}
+#cmwMobileTabBar a.tab-pay,.cmw-tab-item.tab-pay{color:var(--gold-light)!important}
+.cmw-mob-header-actions{gap:6px!important}
 
 @media (max-width:768px){
   .cmw-efficacy-grid{grid-template-columns:1fr!important}
