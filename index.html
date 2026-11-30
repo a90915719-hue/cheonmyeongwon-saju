@@ -3207,7 +3207,7 @@
       var n = new Date();
       var p2 = function (v) { return String(v).padStart(2, '0'); };
       var order = {
-        no: 'CMW-' + n.getFullYear() + p2(n.getMonth() + 1) + p2(n.getDate()) + '-' + p2(n.getHours()) + p2(n.getMinutes()),
+        no: 'CMW-' + n.getFullYear() + p2(n.getMonth() + 1) + p2(n.getDate()) + '-' + p2(n.getHours()) + p2(n.getMinutes()) + p2(n.getSeconds()),
         item: item,
         price: price,
         payer: payer,
@@ -3237,7 +3237,8 @@
         ? birthRaw.slice(0, 4) + '-' + birthRaw.slice(4, 6) + '-' + birthRaw.slice(6, 8)
         : '';
       var timeTxt = (sajuTimeEl && sajuTimeEl.selectedIndex >= 0) ? sajuTimeEl.options[sajuTimeEl.selectedIndex].textContent.trim() : '';
-      var calTxt = (sajuCalEl && sajuCalEl.selectedIndex >= 0) ? sajuCalEl.options[sajuCalEl.selectedIndex].textContent.trim() : '';
+      var calRaw = (sajuCalEl && sajuCalEl.selectedIndex >= 0) ? sajuCalEl.value : 'solar';
+      var calTxt = calRaw === 'lunar' ? '음력' : (calRaw === 'leap' ? '음력 윤달' : '양력');
       var sajuTxt = birthTxt ? (birthTxt + ' ' + timeTxt + ' (' + calTxt + ')') : '(무료 만세력에 입력하지 않음)';
       var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' (KST)';
       var FAIL_SEND = '⚠️ 자동 전달이 잠시 막혔습니다. 아래 [접수 내용 복사]로 카톡 yang3919 에 붙여넣어 주세요.';
